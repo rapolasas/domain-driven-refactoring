@@ -1,4 +1,4 @@
-namespace Before.Model
+namespace Before.Models
 {
     public enum DueDateCalculation
     {

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Before.Model
+namespace Before.Models
 {
     public class Member : Entity
     {

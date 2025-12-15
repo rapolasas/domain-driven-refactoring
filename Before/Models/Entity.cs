@@ -1,6 +1,6 @@
 using System;
 
-namespace Before.Model
+namespace Before.Models
 {
     public abstract class Entity
     {

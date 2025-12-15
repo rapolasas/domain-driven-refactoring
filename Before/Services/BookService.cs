@@ -5,7 +5,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Before.Data;
-using Before.Model;
+using Before.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Before.Services

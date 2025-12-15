@@ -1,4 +1,4 @@
-﻿using Before.Model;
+﻿using Before.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Before.Data
