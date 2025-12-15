@@ -1,0 +1,26 @@
+@startuml
+class Member {
+    FirstName: string
+    LastName: string
+    Email: string
+    ActiveLoans : List<Loan>
+    NumberOfActiveLoans: int
+}
+
+class Loan {
+    Member
+    Category
+    DueDate: DateTime
+    LateFee: int
+}
+
+class BookCategory {
+    Name: string
+    DueDateCalculation: Enum
+    DaysAllowed: int
+    FixedDueDate: DateTime?
+}
+
+Member "1" -- "*" Loan
+Loan "*" -- "1" BookCategory
+@enduml
