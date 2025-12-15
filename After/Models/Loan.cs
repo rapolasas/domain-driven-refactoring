@@ -1,6 +1,6 @@
 using System;
 
-namespace After.Model
+namespace After.Models
 {
     public class Loan : Entity
     {
@@ -8,6 +8,8 @@ namespace After.Model
         public BookCategory Category { get; private set; }
         public DateTime DueDate { get; private set; }
         public int LateFee { get; private set; }
+
+        private Loan() { }
 
         public Loan(
             Member member, 
@@ -20,8 +22,9 @@ namespace After.Model
             LateFee = lateFee;
         }
 
-        private Loan()
+        public void Return()
         {
+            DueDate = DateTime.Now;
         }
     }
 }

@@ -1,7 +1,7 @@
 using System;
 using MediatR;
 
-namespace After.Services
+namespace After.Features.Loans.CheckOutBook
 {
     public class CheckOutBookRequest : IRequest
     {

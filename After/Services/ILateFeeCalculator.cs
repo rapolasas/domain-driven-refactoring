@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using After.Model;
+using After.Models;
 
 namespace After.Services
 {

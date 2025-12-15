@@ -1,6 +1,6 @@
 using System;
 
-namespace After.Model
+namespace After.Models
 {
     public class BookCategory : Entity
     {

@@ -1,7 +1,7 @@
 using System;
 using Ardalis.SmartEnum;
 
-namespace After.Model
+namespace After.Models
 {
     public abstract class DueDateCalculation : SmartEnum<DueDateCalculation>
     {

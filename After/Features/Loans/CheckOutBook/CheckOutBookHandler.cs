@@ -1,8 +1,10 @@
 using System.Threading;
 using System.Threading.Tasks;
+using After.Services;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
-namespace After.Services
+namespace After.Features.Loans.CheckOutBook
 {
     public class CheckOutBookHandler : IRequestHandler<CheckOutBookRequest>
     {
@@ -18,14 +20,12 @@ namespace After.Services
 
         public async Task Handle(CheckOutBookRequest request, CancellationToken cancellationToken)
         {
-            var member = await _appDbContext.Members.FindAsync(request.MemberId, cancellationToken);
-
-            var bookCategory = await _appDbContext.BookCategories.FindAsync(request.BookCategoryId, cancellationToken);
+            var member = await _appDbContext.Members.SingleAsync(e => e.Id == request.MemberId, cancellationToken);
+            var bookCategory = await _appDbContext.BookCategories.SingleAsync(e => e.Id == request.BookCategoryId, cancellationToken);
 
             var loan = await member.CheckOutBook(bookCategory, _lateFeeCalculator);
 
-            await _appDbContext.Loans.AddAsync(loan, cancellationToken);
-
+            _appDbContext.Loans.Add(loan);
             await _appDbContext.SaveChangesAsync(cancellationToken);
         }
     }

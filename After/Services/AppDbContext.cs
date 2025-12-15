@@ -1,4 +1,4 @@
-﻿using After.Model;
+﻿using After.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace After.Services
