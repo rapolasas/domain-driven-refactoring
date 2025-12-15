@@ -1,19 +1,21 @@
 using System;
+using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Before.Model;
 using Before.Data;
+using Before.Model;
+using Microsoft.EntityFrameworkCore;
 
-namespace Before.Features.Loans.CheckOutBook
+namespace Before.Services
 {
-    public class CheckOutBookService
+    public class BookService
     {
         private readonly AppDbContext _appDbContext;
         private readonly HttpClient _httpClient;
 
-        public CheckOutBookService(
+        public BookService(
             AppDbContext appDbContext,
             HttpClient httpClient)
         {
@@ -21,10 +23,10 @@ namespace Before.Features.Loans.CheckOutBook
             _httpClient = httpClient;
         }
 
-        public async Task CheckOut(CheckOutBookRequest request, CancellationToken cancellationToken)
+        public async Task CheckOut(Guid memberId, Guid bookCategoryId, CancellationToken cancellationToken)
         {
-            var member = await _appDbContext.Members.FindAsync([request.MemberId], cancellationToken);
-            var bookCategory = await _appDbContext.BookCategories.FindAsync([request.BookCategoryId], cancellationToken);
+            var member = await _appDbContext.Members.FindAsync([memberId], cancellationToken);
+            var bookCategory = await _appDbContext.BookCategories.FindAsync([bookCategoryId], cancellationToken);
 
             // Calculate late fee
             var response = await _httpClient.GetAsync(
@@ -60,10 +62,25 @@ namespace Before.Features.Loans.CheckOutBook
                 LateFee = lateFee,
                 DueDate = dueDate
             };
+            
             member.ActiveLoans.Add(loan);
             member.NumberOfActiveLoans++;
 
-            await _appDbContext.Loans.AddAsync(loan, cancellationToken);
+            _appDbContext.Loans.Add(loan);
+            await _appDbContext.SaveChangesAsync(cancellationToken);
+        }
+        
+        public async Task Return(Guid loanId, Guid memberId, CancellationToken cancellationToken)
+        {
+            var member = await _appDbContext.Members
+                .Include(m => m.ActiveLoans)
+                .SingleOrDefaultAsync(m => m.Id == memberId, cancellationToken);
+
+            var loan = member.ActiveLoans.SingleOrDefault(l => l.Id == loanId)
+                       ?? throw new ArgumentException("Loan not found.", nameof(loanId));
+
+            loan.DueDate = DateTime.Today;
+            member.NumberOfActiveLoans--;
 
             await _appDbContext.SaveChangesAsync(cancellationToken);
         }
