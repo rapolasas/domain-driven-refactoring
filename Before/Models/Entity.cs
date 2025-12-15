@@ -1,9 +1,8 @@
 using System;
 
-namespace Before.Models
+namespace Before.Models;
+
+public abstract class Entity
 {
-    public abstract class Entity
-    {
-        public Guid Id { get; protected set; }
-    }
+    public Guid Id { get; protected set; }
 }

@@ -1,9 +1,7 @@
-namespace Before.Models
-{
-    public enum DueDateCalculation
-    {
-        FromCheckoutDate = 1,
-        FixedDate = 2
-    }
-}
+namespace Before.Models;
 
+public enum DueDateCalculation
+{
+    FromCheckoutDate = 1,
+    FixedDate = 2
+}
